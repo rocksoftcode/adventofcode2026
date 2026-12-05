@@ -13,7 +13,7 @@ def step = { v, op ->
           : op == 'bksp' ? bksp(v)
           : op.contains('->') ? sub(v, *op.split('->'))
           : oct(v)
-    r > 9999 ? v : r   // would exceed four digits: button does nothing
+    r > 9999 ? v : r
 }
 
 def seen = [0 as BigInteger] as Set
