@@ -2,13 +2,13 @@ def INF = 10G**40
 
 def insts = new File('input.txt').readLines().findAll { it.trim() }
 
-def intersect = { List a, List b ->
+def intersect = { a, b ->
     def lo = a[0].max(b[0]), hi = a[1].min(b[1])
     lo <= hi ? [lo, hi] : null
 }
 
-def normalize = { List ivs ->
-    def sorted = ivs.sort { it[0] }
+def normalize = {
+    def sorted = it.sort { it[0] }
     def out = []
     for (iv in sorted) {
         if (out && iv[0] <= out[-1][1] + 1) out[-1][1] = out[-1][1].max(iv[1])

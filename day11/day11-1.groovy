@@ -9,4 +9,5 @@ for (def inst in insts) {
     }
     acc = evaluate(parts[0].split(' = ')[1].replace('acc', acc.toString()))
 }
+
 println acc
