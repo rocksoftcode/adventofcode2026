@@ -2,14 +2,14 @@ def TARGET = 8
 def START = 'T'
 def DIRS = [[0, -1], [0, 1], [-1, 0], [1, 0]]
 
-def distances = { source, neighbours ->
+def distances = { source, n ->
     def best = [(source): 0L]
     def queue = new PriorityQueue({ a, b -> a[0] <=> b[0] })
     queue << [0L, source]
     while (queue) {
         def (dist, node) = queue.poll()
         if (dist > best[node]) continue
-        for (edge in neighbours(node)) {
+        for (edge in n(node)) {
             def (next, cost) = edge
             def total = dist + cost
             def known = best[next]
@@ -22,9 +22,9 @@ def distances = { source, neighbours ->
     best
 }
 
-def connect = { ends, neighbours ->
+def connect = { ends, n ->
     ends.collectEntries { source, port ->
-        def reached = distances(source, neighbours)
+        def reached = distances(source, n)
         [port, ends.findAll { node, other -> node != source && reached.containsKey(node) }
                 .collectEntries { node, other -> [other, reached[node]] }]
     }.findAll { port, row -> row }
